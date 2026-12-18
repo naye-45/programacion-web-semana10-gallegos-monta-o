@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Tienda Tech · Documentación</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/api.css">
+  <script type="module" src="js/api.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <h1>📘 API Tienda Tech · v1</h1>
+    <a href="index.html" class="enlace-lab">← Volver al carrito</a>
+  </header>
+
+  <main class="doc-api">
+    <section class="panel intro">
+      <h2>Documentación de la API</h2>
+      <p>Cada endpoint responde a un caso de la tienda: qué <strong>recurso</strong> usa, qué <strong>operación</strong> hace y con qué <strong>método</strong> y <strong>ruta</strong>.</p>
+      <dl class="bases">
+        <dt>URL base (nuestro diseño)</dt>
+        <dd><code id="apiBase"></code></dd>
+        <dt>API de práctica para probar</dt>
+        <dd><code id="apiPrueba"></code></dd>
+      </dl>
+      <p class="ayuda">Formato: JSON · Sin autenticación en esta versión · Los cambios en DummyJSON son simulados: no se guardan.</p>
+      <div id="filtros" class="filtros-api" aria-label="Filtrar por recurso"></div>
+      <p id="resumen" class="ayuda"></p>
+    </section>
+
+    <section id="endpoints" class="lista-endpoints" aria-live="polite"></section>
+  </main>
+</body>
+</html>
