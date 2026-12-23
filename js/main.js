@@ -7,6 +7,7 @@ import { cargarCatalogo } from "./datos.js";
 import { obtenerProductosTech } from "./servicio.js";
 import { adaptarProducto } from "./procesar.js";
 import { render, renderCatalogo, renderResumen, renderCarga, renderCategorias } from "./render.js";
+import { ErrorApi } from "./api.js";
 
 const inputBuscar = document.querySelector("#buscar");
 const selectCategoria = document.querySelector("#categoria");
@@ -18,11 +19,19 @@ const btnVaciar = document.querySelector("#btnVaciar");
 const btnConfirmar = document.querySelector("#btnConfirmar");
 const btnReintentar = document.querySelector("#btnReintentar");
 const mensaje = document.querySelector("#mensaje");
+const estadoError = document.querySelector("#estadoError");
 
 estado.orden = "relevancia"; // nueva propiedad del estado (semana 9)
 
+function mostrarError(texto = "") {
+  if (!estadoError) return;
+  estadoError.textContent = texto;
+  estadoError.hidden = !texto;
+}
+
 // 1. Cargar el catálogo: pedir → procesar → guardar → dibujar
 async function iniciar() {
+  mostrarError("");
   renderCarga("cargando");
   try {
     const productosApi = await obtenerProductosTech();   // solicitud a la API
@@ -31,8 +40,16 @@ async function iniciar() {
     renderCategorias();
     renderCarga("listo");
   } catch (error) {
-    console.error(error);
-    renderCarga("error", "Revisa tu conexión e intenta de nuevo.");
+  console.error(error);
+  const tipo = error instanceof ErrorApi ? error.tipo : "DESCONOCIDO";
+  const detalle =
+    error?.mensaje ||
+    error?.message ||
+    "Sin conexión o solicitud bloqueada (revisa Offline / Block request URL).";
+    const status = error?.status ? ` · HTTP ${error.status}` : "";
+
+    renderCarga("error", detalle);
+    mostrarError(`[${tipo}${status}] ${detalle}`);
   }
   render();
 }

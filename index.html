@@ -25,7 +25,7 @@
     <div class="logo">
         NEON<span>GAMING</span>
     </div>
-/
+
     <nav class="main-nav">
         <a href="#inicio">Inicio</a>
         <a href="#catalogo">Catálogo</a>
@@ -94,11 +94,13 @@
         </select>
       </div>
       <p id="estadoCarga" class="estado-carga cargando">⏳ Cargando productos desde la API…</p>
+      <p id="estadoError" class="estado-error" role="alert" hidden></p>
       <button type="button" id="btnReintentar" class="secundario reintentar" hidden>Reintentar</button>
       <div id="estadisticas" class="estadisticas" aria-live="polite"></div>
       <p id="sinResultados" class="vacio" hidden>No hay productos que coincidan con la búsqueda.</p>
       <div id="catalogo" class="catalogo"></div>
     </section>
+
 
     <!-- CARRITO -->
     <section class="panel">
